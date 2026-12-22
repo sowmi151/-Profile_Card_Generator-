@@ -46,8 +46,7 @@
       rgba(36, 27, 77, 0.3) 45%,
       rgba(24, 15, 56, 0.62) 100%
     ),
-    url("/assets/aistudio/Lavender_Moonlit_Sakura_Dreamscape_0a79dc13.png");
-  background-size: cover;
+url("/assets/backgrounds/Lavender_Moonlit_Sakura_Dreamscape_0a79dc13.png");  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
