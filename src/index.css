@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+:root {
+  --color-deep-purple: #30206b;
+  --color-main-purple: #6650c8;
+  --color-lavender: #a58bee;
+  --color-soft-pink: #e6a7f5;
+  --color-glow-white: #f8f4ff;
+  --color-dark-glass: #241b4d;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-glow-white);
+    background-color: var(--color-deep-purple);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-counter {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full-bleed moonlit sakura background shared across both pages */
+.sakura-world-bg {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(26, 17, 62, 0.36) 0%,
+      rgba(36, 27, 77, 0.3) 45%,
+      rgba(24, 15, 56, 0.62) 100%
+    ),
+    url("/assets/aistudio/Lavender_Moonlit_Sakura_Dreamscape_0a79dc13.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Frosted purple glassmorphism panel */
+.glass-panel {
+  background: linear-gradient(
+    155deg,
+    rgba(36, 27, 77, 0.72) 0%,
+    rgba(48, 32, 107, 0.56) 55%,
+    rgba(36, 27, 77, 0.76) 100%
+  );
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(248, 244, 255, 0.28);
+  box-shadow:
+    0 24px 60px rgba(15, 9, 38, 0.58),
+    0 0 36px rgba(165, 139, 238, 0.22),
+    inset 0 1px 0 rgba(248, 244, 255, 0.24),
+    inset 0 -1px 0 rgba(230, 167, 245, 0.14);
+}
+
+/* Frosted glass input fields */
+.glass-input {
+  background: rgba(20, 13, 46, 0.58);
+  border: 1px solid rgba(165, 139, 238, 0.34);
+  color: var(--color-glow-white);
+  transition:
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-input::placeholder {
+  color: rgba(226, 214, 255, 0.52);
+}
+
+.glass-input:focus {
+  outline: none;
+  background: rgba(24, 16, 54, 0.74);
+  border-color: var(--color-soft-pink);
+  box-shadow:
+    0 0 0 3px rgba(230, 167, 245, 0.22),
+    0 0 18px rgba(165, 139, 238, 0.28);
+}
+
+.glass-input-error {
+  border-color: #f9a8d4;
+  background: rgba(68, 20, 56, 0.52);
+  box-shadow:
+    0 0 0 2px rgba(244, 114, 182, 0.26),
+    0 0 18px rgba(236, 72, 153, 0.24);
+}
+
+/* Primary glowing purple-to-pink action button */
+.btn-sakura-primary {
+  background: linear-gradient(125deg, #b86ee8 0%, #6650c8 52%, #4a359e 100%);
+  border: 1px solid rgba(248, 244, 255, 0.45);
+  color: var(--color-glow-white);
+  box-shadow:
+    0 10px 28px rgba(102, 80, 200, 0.46),
+    0 0 22px rgba(230, 167, 245, 0.28),
+    inset 0 1px 0 rgba(248, 244, 255, 0.38);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-sakura-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 14px 34px rgba(102, 80, 200, 0.58),
+    0 0 30px rgba(230, 167, 245, 0.44),
+    inset 0 1px 0 rgba(248, 244, 255, 0.48);
+}
+
+.btn-sakura-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Secondary frosted glass button */
+.btn-sakura-secondary {
+  background: rgba(36, 27, 77, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(248, 244, 255, 0.3);
+  color: var(--color-glow-white);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-sakura-secondary:hover {
+  transform: translateY(-1px);
+  background: rgba(102, 80, 200, 0.42);
+  border-color: rgba(230, 167, 245, 0.56);
+  box-shadow: 0 0 22px rgba(165, 139, 238, 0.32);
+}
+
+/* Seamless feather masking so anime characters dissolve into the night scenery */
+.character-blend-left {
+  mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 18%,
+    black 38%,
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 18%,
+    black 38%,
+    black 100%
+  );
+  filter:
+    drop-shadow(0 0 28px rgba(165, 139, 238, 0.38))
+    drop-shadow(0 12px 26px rgba(24, 15, 56, 0.65))
+    saturate(1.04)
+    brightness(0.95);
+}
+
+.character-blend-right {
+  mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 18%,
+    black 38%,
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 18%,
+    black 38%,
+    black 100%
+  );
+  filter:
+    drop-shadow(0 0 28px rgba(230, 167, 245, 0.36))
+    drop-shadow(0 12px 26px rgba(24, 15, 56, 0.65))
+    saturate(1.04)
+    brightness(0.95);
+}
+
+.character-subtle-glow {
+  filter:
+    drop-shadow(0 0 18px rgba(165, 139, 238, 0.42))
+    drop-shadow(0 8px 18px rgba(24, 15, 56, 0.55));
+}
+
+/* Soft glowing heading text */
+.title-glow {
+  text-shadow:
+    0 2px 18px rgba(165, 139, 238, 0.55),
+    0 0 38px rgba(230, 167, 245, 0.28);
+}
+
+/* Profile card vertical frame */
+.profile-card-shell {
+  border: 1.5px solid rgba(248, 244, 255, 0.42);
+  box-shadow:
+    0 28px 65px rgba(14, 8, 36, 0.68),
+    0 0 42px rgba(165, 139, 238, 0.34),
+    0 0 80px rgba(230, 167, 245, 0.14),
+    inset 0 1px 0 rgba(248, 244, 255, 0.36);
+  transition:
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-card-shell:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 34px 74px rgba(14, 8, 36, 0.74),
+    0 0 54px rgba(165, 139, 238, 0.48),
+    0 0 96px rgba(230, 167, 245, 0.24),
+    inset 0 1px 0 rgba(248, 244, 255, 0.48);
+}
+
+/* Subtle atmospheric animations (compositor-only) */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(90px, 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes butterflyFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(14px, -16px, 0) rotate(4deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes characterBreath {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-petal {
+  animation: petalFall linear infinite;
+}
+
+.animate-butterfly {
+  animation: butterflyFloat 7.5s ease-in-out infinite;
+}
+
+.animate-star {
+  animation: starTwinkle ease-in-out infinite;
+}
+
+.animate-breath {
+  animation: characterBreath 6.8s ease-in-out infinite;
+}
+
+.animate-card-reveal {
+  animation: cardReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal,
+  .animate-butterfly,
+  .animate-star,
+  .animate-breath,
+  .animate-card-reveal {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .sakura-world-bg {
+    background-attachment: scroll;
+  }
+}

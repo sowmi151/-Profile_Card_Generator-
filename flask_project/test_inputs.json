@@ -1,0 +1,27 @@
+{
+  "valid": {
+    "name": "Akira Takahashi",
+    "bio": "BTech CSE student who loves moonlit coding sessions and lavender sakura aesthetics.",
+    "image_url": "https://example.com/portraits/akira.jpg"
+  },
+  "empty_fields": {
+    "name": "",
+    "bio": "",
+    "image_url": ""
+  },
+  "invalid_http_url": {
+    "name": "Haruki",
+    "bio": "Testing HTTP rejection on the backend.",
+    "image_url": "http://example.com/insecure.jpg"
+  },
+  "long_bio": {
+    "name": "Sakura",
+    "bio": "This bio is intentionally much longer than one hundred and sixty characters so that the Flask server rejects it with HTTP 400 and returns a helpful JSON validation error message for the user interface.",
+    "image_url": "https://example.com/portraits/sakura.jpg"
+  },
+  "html_escape_test": {
+    "name": "<b>hi</b>",
+    "bio": "<script>alert('xss')</script> Plain text only!",
+    "image_url": "https://example.com/portraits/safe.jpg"
+  }
+}

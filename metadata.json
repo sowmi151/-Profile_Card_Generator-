@@ -1,0 +1,6 @@
+{
+  "name": "User Profile Card Generator",
+  "description": "A moonlit sakura glassmorphism profile card generator with server-side JSON validation and safe text rendering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

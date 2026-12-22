@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Profile Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="card.css" />
+  </head>
+  <body class="sakura-bg">
+    <div class="petal-layer" aria-hidden="true" id="petal-layer"></div>
+    <img src="images/decorations/butterfly-glow.png" alt="" aria-hidden="true" class="deco-butterfly" />
+    <img src="images/anime-boy.png" alt="" aria-hidden="true" class="scene-char char-left" />
+    <img src="images/anime-girl-card.png" alt="" aria-hidden="true" class="scene-char char-right" />
+    <img src="images/anime-chibi.png" alt="" aria-hidden="true" class="deco-chibi" />
+    <div class="bottom-mist" aria-hidden="true"></div>
+
+    <main class="page-center">
+      <header class="page-header compact">
+        <h1>Your Profile Card</h1>
+        <p>Validated &amp; crafted under the moonlit sakura sky</p>
+      </header>
+
+      <article id="profile-card" class="profile-card">
+        <img id="card-image" class="card-image" referrerpolicy="no-referrer" alt="User profile portrait" />
+        <div id="image-fallback" class="image-fallback hidden">
+          <div id="fallback-initials" class="fallback-initials"></div>
+          <p>Image preview unavailable from host</p>
+        </div>
+        <div class="card-scrim" aria-hidden="true"></div>
+        <div class="card-content">
+          <div class="name-row">
+            <h2 id="card-name"></h2>
+            <span class="verified-mark" aria-label="Validated profile" title="Validated profile">✓</span>
+          </div>
+          <p id="card-bio"></p>
+        </div>
+      </article>
+
+      <div class="card-actions">
+        <button id="edit-btn" type="button" class="btn-secondary">Back / Edit Profile</button>
+        <button id="new-btn" type="button" class="btn-primary">Create Another Profile</button>
+      </div>
+    </main>
+
+    <script src="card.js"></script>
+  </body>
+</html>

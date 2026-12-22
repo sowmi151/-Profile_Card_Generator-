@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile Card Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="sakura-bg">
+    <div class="petal-layer" aria-hidden="true" id="petal-layer"></div>
+    <img src="images/decorations/butterfly-glow.png" alt="" aria-hidden="true" class="deco-butterfly" />
+    <img src="images/anime-boy.png" alt="" aria-hidden="true" class="scene-char char-left" />
+    <img src="images/anime-girl.png" alt="" aria-hidden="true" class="scene-char char-right" />
+    <img src="images/decorations/sleeping-cat.png" alt="" aria-hidden="true" class="deco-cat" />
+    <div class="bottom-mist" aria-hidden="true"></div>
+
+    <main class="page-center">
+      <header class="page-header">
+        <h1>User Profile Card Generator</h1>
+        <p>Create your beautiful profile card ✨</p>
+      </header>
+
+      <section class="glass-panel" aria-label="Profile details form">
+        <form id="profile-form" novalidate>
+          <div id="form-banner" class="banner hidden" role="alert"></div>
+
+          <div class="field">
+            <label for="name">Name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" required placeholder="e.g. Akira Takahashi" autocomplete="name" />
+            <p id="name-error" class="field-error hidden"></p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="bio">Bio <span class="req">*</span></label>
+              <span id="bio-counter" class="counter">0 / 160</span>
+            </div>
+            <textarea id="bio" name="bio" rows="3" required placeholder="Share a short line about yourself under the moonlit sky..."></textarea>
+            <p id="bio-error" class="field-error hidden"></p>
+          </div>
+
+          <div class="field">
+            <label for="image_url">Image URL <span class="req">*</span></label>
+            <input id="image_url" name="image_url" type="url" required placeholder="https://example.com/your-photo.jpg" />
+            <p class="helper" id="image-helper">Must start with https://</p>
+            <p id="image_url-error" class="field-error hidden"></p>
+          </div>
+
+          <button id="submit-btn" type="submit" class="btn-primary">Create Card</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
